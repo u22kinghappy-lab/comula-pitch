@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comula — Pitch Deck</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/theme/black.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --accent: #6C63FF;
+    --accent2: #FF6584;
+    --dark: #0D0D1A;
+    --card: rgba(255,255,255,0.06);
+  }
+  .reveal { font-family: 'Helvetica Neue', 'Hiragino Sans', sans-serif; }
+  .reveal .slides section { text-align: left; }
+
+  /* cover */
+  .cover-slide { background: linear-gradient(135deg, #0D0D1A 0%, #1a1a3e 50%, #0d1a2e 100%) !important; }
+  .cover-logo { font-size: 3.2em; font-weight: 900; letter-spacing: -2px;
+    background: linear-gradient(90deg, #6C63FF, #a78bfa, #FF6584);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .cover-tagline { font-size: 1.15em; color: #c4b5fd; margin-top: 0.3em; font-weight: 300; }
+  .cover-sub { font-size: 0.65em; color: #6b7280; margin-top: 2em; }
+  .cover-dots { display:flex; gap:12px; margin-top:1.8em; }
+  .cover-dots span { width:10px; height:10px; border-radius:50%; }
+
+  /* sections */
+  .slide-label { font-size: 0.5em; color: var(--accent); text-transform: uppercase;
+    letter-spacing: 3px; margin-bottom: 0.3em; font-weight: 600; }
+  .slide-title { font-size: 1.5em !important; font-weight: 800; margin: 0 0 0.6em !important;
+    color: #fff; line-height: 1.2; }
+  .highlight { color: var(--accent); }
+  .highlight2 { color: var(--accent2); }
+
+  /* stat cards */
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 0.8em; }
+  .stat-card { background: var(--card); border: 1px solid rgba(108,99,255,0.3);
+    border-radius: 14px; padding: 20px 18px; }
+  .stat-num { font-size: 1.9em; font-weight: 900; color: var(--accent2); line-height: 1; }
+  .stat-label { font-size: 0.52em; color: #9ca3af; margin-top: 6px; line-height: 1.4; }
+  .stat-source { font-size: 0.38em; color: #4b5563; margin-top: 4px; }
+
+  .stat-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 0.8em; }
+  .stat-card2 { background: var(--card); border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 14px; padding: 22px 20px; }
+  .stat-num2 { font-size: 2.4em; font-weight: 900; color: var(--accent); line-height: 1; }
+  .stat-label2 { font-size: 0.55em; color: #d1d5db; margin-top: 8px; line-height: 1.5; }
+
+  /* table */
+  .styled-table { width: 100%; border-collapse: collapse; font-size: 0.58em; margin-top: 0.8em; }
+  .styled-table th { background: rgba(108,99,255,0.25); color: #c4b5fd;
+    padding: 10px 14px; text-align: left; font-weight: 700; font-size: 0.9em; }
+  .styled-table td { padding: 9px 14px; border-bottom: 1px solid rgba(255,255,255,0.07);
+    color: #e5e7eb; }
+  .styled-table tr:hover td { background: rgba(108,99,255,0.08); }
+  .tag-strong { background: rgba(108,99,255,0.3); color: #a78bfa;
+    padding: 2px 8px; border-radius: 6px; font-size: 0.85em; font-weight: 700; }
+  .tag-none { background: rgba(239,68,68,0.2); color: #fca5a5;
+    padding: 2px 8px; border-radius: 6px; font-size: 0.85em; }
+  .tag-zero { background: rgba(34,197,94,0.2); color: #86efac;
+    padding: 2px 8px; border-radius: 6px; font-size: 0.85em; font-weight: 700; }
+
+  /* flow */
+  .flow { display: flex; align-items: center; gap: 10px; margin-top: 1em; flex-wrap: wrap; }
+  .flow-box { background: var(--card); border: 1px solid rgba(108,99,255,0.3);
+    border-radius: 12px; padding: 14px 18px; font-size: 0.58em; text-align: center;
+    color: #e5e7eb; min-width: 110px; }
+  .flow-arrow { color: var(--accent); font-size: 1.2em; }
+  .flow-box.active { background: rgba(108,99,255,0.25); border-color: var(--accent);
+    color: #fff; font-weight: 700; }
+
+  /* usp */
+  .usp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 0.8em; }
+  .usp-card { background: var(--card); border-radius: 14px; padding: 20px 16px;
+    border-top: 3px solid var(--accent); }
+  .usp-icon { font-size: 1.8em; margin-bottom: 10px; }
+  .usp-title { font-size: 0.65em; font-weight: 800; color: #fff; margin-bottom: 8px; }
+  .usp-body { font-size: 0.5em; color: #9ca3af; line-height: 1.6; }
+
+  /* pricing */
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 0.8em; }
+  .price-card { background: var(--card); border-radius: 16px; padding: 22px 18px;
+    border: 1px solid rgba(255,255,255,0.1); }
+  .price-card.featured { border-color: var(--accent); background: rgba(108,99,255,0.12); }
+  .price-name { font-size: 0.6em; color: #9ca3af; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+  .price-card.featured .price-name { color: var(--accent); }
+  .price-amount { font-size: 1.6em; font-weight: 900; color: #fff; margin: 8px 0 4px; }
+  .price-sub { font-size: 0.42em; color: #6b7280; }
+  .price-features { margin-top: 12px; list-style: none; padding: 0; }
+  .price-features li { font-size: 0.45em; color: #d1d5db; padding: 3px 0;
+    padding-left: 16px; position: relative; }
+  .price-features li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); }
+
+  /* roi calc */
+  .roi-box { background: rgba(108,99,255,0.1); border: 1px solid rgba(108,99,255,0.4);
+    border-radius: 16px; padding: 24px 28px; margin-top: 0.8em; }
+  .roi-formula { font-size: 0.65em; color: #c4b5fd; line-height: 2.2; font-family: monospace; }
+  .roi-result { font-size: 1.4em; font-weight: 900; color: var(--accent2); margin-top: 0.4em; }
+
+  /* why now */
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 0.8em; }
+  .why-card { background: var(--card); border-radius: 14px; padding: 18px 16px; }
+  .why-num { font-size: 2em; font-weight: 900; color: rgba(108,99,255,0.4); line-height: 1; }
+  .why-title { font-size: 0.62em; font-weight: 800; color: #fff; margin: 4px 0; }
+  .why-body { font-size: 0.48em; color: #9ca3af; line-height: 1.6; }
+
+  /* case */
+  .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 0.8em; }
+  .case-card { background: var(--card); border-radius: 14px; padding: 18px 16px; }
+  .case-co { font-size: 0.6em; font-weight: 800; color: #fff; }
+  .case-result { font-size: 1.2em; font-weight: 900; color: var(--accent2); margin: 6px 0 4px; }
+  .case-desc { font-size: 0.45em; color: #9ca3af; line-height: 1.5; }
+
+  /* mrr table */
+  .mrr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 0.8em; }
+  .mrr-card { background: var(--card); border-radius: 14px; padding: 18px 16px;
+    border-bottom: 3px solid var(--accent); }
+  .mrr-label { font-size: 0.5em; color: #6b7280; }
+  .mrr-val { font-size: 1.4em; font-weight: 900; color: #fff; margin: 4px 0; }
+  .mrr-sub { font-size: 0.42em; color: #9ca3af; }
+
+  /* action */
+  .action-list { margin-top: 1em; }
+  .action-item { display: flex; align-items: flex-start; gap: 14px;
+    background: var(--card); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  .action-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .action-dot.red { background: var(--accent2); }
+  .action-dot.yellow { background: #fbbf24; }
+  .action-text { font-size: 0.56em; color: #e5e7eb; line-height: 1.5; }
+  .action-text strong { color: #fff; }
+
+  /* chart containers */
+  .chart-wrap { position: relative; height: 260px; margin-top: 1em; }
+  .chart-wrap-sm { position: relative; height: 220px; }
+
+  /* visual: persona */
+  .persona-wrap { display: flex; gap: 20px; margin-top: 0.8em; }
+  .persona-card { background: var(--card); border-radius: 14px; padding: 20px 18px; flex: 1; }
+  .persona-avatar { width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6em; margin-bottom: 10px; }
+  .persona-name { font-size: 0.62em; font-weight: 800; color: #fff; }
+  .persona-role { font-size: 0.45em; color: var(--accent); margin-bottom: 8px; }
+  .persona-pain { font-size: 0.45em; color: #9ca3af; line-height: 1.6; }
+
+  /* slide bg */
+  .bg-problem { background: linear-gradient(135deg, #1a0a0a 0%, #0D0D1A 100%) !important; }
+  .bg-solution { background: linear-gradient(135deg, #0a0a1a 0%, #0D0D1A 100%) !important; }
+
+  /* footer */
+  .slide-footer { position: absolute; bottom: 18px; right: 24px;
+    font-size: 0.35em; color: #374151; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ① COVER -->
+<section class="cover-slide" data-background-gradient="linear-gradient(135deg, #0D0D1A 0%, #1a1a3e 50%, #0d1a2e 100%)">
+  <div class="cover-logo">Comula</div>
+  <div class="cover-tagline">新人が孤独で辞める時代を、終わらせる。</div>
+  <div style="margin-top:1.4em; font-size:0.55em; color:#6b7280; line-height:1.8;">
+    AI会話型オンボーディングOS<br>
+    日本の早期離職問題に、根本から切り込む。
+  </div>
+  <div class="cover-dots" style="margin-top:2em;">
+    <span style="background:#6C63FF;"></span>
+    <span style="background:#a78bfa;"></span>
+    <span style="background:#FF6584;"></span>
+  </div>
+  <div class="cover-sub">Investor Deck — 2026 / PRESENS Inc.</div>
+  <div class="slide-footer">1 / 12</div>
+</section>
+
+<!-- ② PROBLEM -->
+<section data-background-gradient="linear-gradient(135deg, #1a0808 0%, #0D0D1A 100%)">
+  <div class="slide-label">Problem</div>
+  <div class="slide-title">日本の新人は、<span class="highlight2">孤独で辞める。</span></div>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num">31.5%</div>
+      <div class="stat-label">大卒の3年以内離職率</div>
+      <div class="stat-source">厚労省 2023年</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">150〜500万</div>
+      <div class="stat-label">1人が辞めるときの企業損失（円）</div>
+      <div class="stat-source">採用費+教育費+生産性損失</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">4,500万+</div>
+      <div class="stat-label">100名企業が3年で被る損失（円）</div>
+      <div class="stat-source">30人×150万円の最低試算</div>
+    </div>
+  </div>
+  <div style="margin-top:1em; font-size:0.52em; color:#9ca3af; line-height:1.8;">
+    ▶ 新人が辞める本当の理由は「スキル不足」ではない。<br>
+    <span style="color:#fff;">「質問できない」「孤独」「馴染めるか不安」—— 心理的不安全性が根本原因。</span><br>
+    既存の動画研修・マニュアル・テストは、この問題に届かない。
+  </div>
+  <div class="slide-footer">2 / 12</div>
+</section>
+
+<!-- ③ PERSONA -->
+<section data-background-gradient="linear-gradient(135deg, #0D0D1A 0%, #0d0d1a 100%)">
+  <div class="slide-label">Who We Serve</div>
+  <div class="slide-title">ペルソナ：誰が、何に苦しんでいるか</div>
+  <div class="persona-wrap">
+    <div class="persona-card">
+      <div class="persona-avatar" style="background:rgba(108,99,255,0.2);">👤</div>
+      <div class="persona-name">新入社員 / 田中さん（22歳）</div>
+      <div class="persona-role">IT企業 エンジニア1年目</div>
+      <div class="persona-pain">
+        ・Slackでの質問が怖い<br>
+        ・同期に遅れてる気がする<br>
+        ・先輩は忙しそうで聞けない<br>
+        ・夜、会社辞めようか考える
+      </div>
+    </div>
+    <div class="persona-card">
+      <div class="persona-avatar" style="background:rgba(255,101,132,0.2);">👔</div>
+      <div class="persona-name">人事担当 / 山田さん（35歳）</div>
+      <div class="persona-role">IT企業 HRBP</div>
+      <div class="persona-pain">
+        ・毎年3割が辞める<br>
+        ・新人の本音が掴めない<br>
+        ・OJT担当が疲弊している<br>
+        ・採用コストが回収できない
+      </div>
+    </div>
+    <div class="persona-card">
+      <div class="persona-avatar" style="background:rgba(34,197,94,0.2);">🏢</div>
+      <div class="persona-name">経営者 / 鈴木CEO（45歳）</div>
+      <div class="persona-role">IT企業 100名規模</div>
+      <div class="persona-pain">
+        ・採用単価が上がり続ける<br>
+        ・辞めた分また採用のループ<br>
+        ・組織がスケールしない<br>
+        ・ROIで人事投資を判断したい
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">3 / 12</div>
+</section>
+
+<!-- ④ SOLUTION -->
+<section data-background-gradient="linear-gradient(135deg, #080818 0%, #0D0D1A 100%)">
+  <div class="slide-label">Solution</div>
+  <div class="slide-title">Comula：AI会話が<span class="highlight">孤独</span>を消す</div>
+  <div class="flow">
+    <div class="flow-box">新人が<br>疑問・不安を持つ</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box active">AIに<br>24時間・何でも相談</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">理解が深まる<br>孤独が消える</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">会話データ<br>蓄積・分析</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">人事が<br>リスクを可視化</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box active">離職を<br>未然に防ぐ</div>
+  </div>
+  <div class="usp-grid" style="margin-top:1em;">
+    <div class="usp-card">
+      <div class="usp-icon">💬</div>
+      <div class="usp-title">24時間・心理的安全なQ&A</div>
+      <div class="usp-body">人間には聞けない初歩的な疑問を、何度でも。AIが遠慮なく答える場所を作る。</div>
+    </div>
+    <div class="usp-card" style="border-top-color: var(--accent2);">
+      <div class="usp-icon">🤝</div>
+      <div class="usp-title">孤独感に寄り添う共感AI</div>
+      <div class="usp-body">Q&Aだけでなく「不安を吐き出せる相談相手」として機能。Z世代の共感ニーズに直接応える。</div>
+    </div>
+    <div class="usp-card" style="border-top-color: #fbbf24;">
+      <div class="usp-icon">📊</div>
+      <div class="usp-title">離職リスクを予兆検知</div>
+      <div class="usp-body">会話データからストレスシグナルを検知。人事が手遅れになる前に介入できる。</div>
+    </div>
+  </div>
+  <div class="slide-footer">4 / 12</div>
+</section>
+
+<!-- ⑤ MARKET -->
+<section data-background-gradient="linear-gradient(135deg, #0D0D1A 0%, #0a0a1a 100%)">
+  <div class="slide-label">Market Size</div>
+  <div class="slide-title">市場規模：<span class="highlight">4,900億円</span>、CAGR 11.7%</div>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top:0.6em;">
+    <div>
+      <div class="chart-wrap">
+        <canvas id="marketChart"></canvas>
+      </div>
+      <div style="font-size:0.38em; color:#4b5563; margin-top:6px;">
+        出典：シード・プランニング（2023）、富士経済（2023）
+      </div>
+    </div>
+    <div>
+      <div class="stat-grid2" style="margin-top:0;">
+        <div class="stat-card2">
+          <div class="stat-num2">4,900億</div>
+          <div class="stat-label2">HR Tech市場<br>2028年予測（日本）</div>
+        </div>
+        <div class="stat-card2">
+          <div class="stat-num2">11.7%</div>
+          <div class="stat-label2">CAGR<br>年平均成長率</div>
+        </div>
+      </div>
+      <div style="margin-top:14px; font-size:0.5em; color:#9ca3af; line-height:1.8;">
+        <span style="color:#6C63FF;">▶ 最初に刺す業界</span><br>
+        ① IT・Web・SaaS（最優先）<br>
+        ② 多店舗サービス業<br>
+        ③ 大手製造業
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">5 / 12</div>
+</section>
+
+<!-- ⑥ COMPETITION -->
+<section data-background-gradient="linear-gradient(135deg, #0D0D1A 0%, #0d0a1a 100%)">
+  <div class="slide-label">Competition</div>
+  <div class="slide-title">競合ゼロの<span class="highlight">空白地帯</span>を占拠する</div>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top:0.6em; align-items:start;">
+    <div>
+      <div class="chart-wrap" style="height:300px;">
+        <canvas id="positionChart"></canvas>
+      </div>
+    </div>
+    <div>
+      <table class="styled-table">
+        <thead>
+          <tr><th>サービス</th><th>月額</th><th>AI会話</th><th>感情ケア</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SmartHR</td><td>1〜10万</td>
+            <td><span class="tag-none">なし</span></td>
+            <td><span class="tag-none">なし</span></td>
+          </tr>
+          <tr>
+            <td>Schoo</td><td>2〜10万</td>
+            <td><span class="tag-none">なし</span></td>
+            <td><span class="tag-none">なし</span></td>
+          </tr>
+          <tr>
+            <td>OJTool</td><td>1〜5万</td>
+            <td><span class="tag-none">なし</span></td>
+            <td><span class="tag-none">なし</span></td>
+          </tr>
+          <tr>
+            <td style="color:#a78bfa; font-weight:800;">Comula</td>
+            <td style="color:#a78bfa;">5〜20万</td>
+            <td><span class="tag-zero">✓ あり</span></td>
+            <td><span class="tag-zero">✓ あり</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px; font-size:0.48em; color:#9ca3af; line-height:1.7;">
+        「感情×対話×オンボーディング特化」の<br>
+        <span style="color:#6C63FF; font-weight:800;">直接競合は現在ゼロ。</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">6 / 12</div>
+</section>
+
+<!-- ⑦ BUSINESS MODEL -->
+<section data-background-gradient="linear-gradient(135deg, #0D0D1A 0%, #0a0d1a 100%)">
+  <div class="slide-label">Business Model</div>
+  <div class="slide-title">月額サブスク × <span class="highlight">高い継続率</span>が武器</div>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-name">Starter</div>
+      <div class="price-amount">¥49,800<span style="font-size:0.4em; color:#6b7280;">/月</span></div>
+      <div class="price-sub">初期費用 ¥100,000</div>
+      <ul class="price-features">
+        <li>AI Q&A（〜10名）</li>
+        <li>基本研修サポート</li>
+        <li>管理ダッシュボード</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-name">Growth ★ 主力</div>
+      <div class="price-amount">¥198,000<span style="font-size:0.4em; color:#6b7280;">/月</span></div>
+      <div class="price-sub">初期費用 ¥300,000</div>
+      <ul class="price-features">
+        <li>会話型研修（〜50名）</li>
+        <li>理解度分析</li>
+        <li>離職リスク分析</li>
+        <li>管理ダッシュボード</li>
+        <li>月次CSサポート</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Enterprise</div>
+      <div class="price-amount">¥500,000〜<span style="font-size:0.4em; color:#6b7280;">/月</span></div>
+      <div class="price-sub">初期費用 要相談</div>
+      <ul class="price-features">
+        <li>社内データ学習</li>
+        <li>多言語・音声AI</li>
+        <li>API連携</li>
+        <li>カスタムAI構築</li>
+        <li>専任サポート</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:0.8em; display:grid; grid-template-columns: repeat(4,1fr); gap:10px;">
+    <div style="background:var(--card); border-radius:10px; padding:12px; font-size:0.45em; color:#9ca3af;">
+      音声AI<br><span style="color:#fff; font-weight:700;">+¥50,000/月</span>
+    </div>
+    <div style="background:var(--card); border-radius:10px; padding:12px; font-size:0.45em; color:#9ca3af;">
+      多言語対応<br><span style="color:#fff; font-weight:700;">+¥50,000/月</span>
+    </div>
+    <div style="background:var(--card); border-radius:10px; padding:12px; font-size:0.45em; color:#9ca3af;">
+      営業ロープレAI<br><span style="color:#fff; font-weight:700;">+¥100,000/月</span>
+    </div>
+    <div style="background:var(--card); border-radius:10px; padding:12px; font-size:0.45em; color:#9ca3af;">
+      カスタムAI<br><span style="color:#fff; font-weight:700;">+¥200,000/月</span>
+    </div>
+  </div>
+  <div class="slide-footer">7 / 12</div>
+</section>
+
+<!-- ⑧ ROI -->
+<section data-background-gradient="linear-gradient(135deg, #0D0D1A 0%, #0a0d0a 100%)">
+  <div class="slide-label">ROI</div>
+  <div class="slide-title">「1人辞めなければ、<span class="highlight2">即日回収</span>」</div>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; margin-top:0.6em;">
+    <div>
+      <div class="roi-box">
+        <div class="roi-formula">
+          採用費 ¥500,000<br>
+          + 教育費 ¥239,000<br>
+          + 生産性損失 ¥750,000<br>
+          ───────────────<br>
+          1人離職コスト ≒ <span style="color:#FF6584; font-weight:900;">¥1,489,000</span>
+        </div>
+        <div style="margin-top:1em; font-size:0.5em; color:#9ca3af;">
+          ▶ Starterプラン年額 <span style="color:#fff;">¥597,600</span><br>
+          ▶ 1人防げば差引 <span style="color:#86efac; font-weight:700;">+¥891,400の純利益</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="chart-wrap-sm">
+        <canvas id="roiChart"></canvas>
+      </div>
+      <div style="font-size:0.44em; color:#9ca3af; margin-top:8px; line-height:1.7;">
+        現実的シナリオ（離職率-20%改善）<br>
+        20名採用・離職率30%の企業：<br>
+        <span style="color:#86efac; font-weight:700;">年間 +31〜269万円の純利益</span>（プランによる）
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">8 / 12</div>
+</section>
+
+<!-- ⑨ TRACTION / CASES -->
+<section data-background-gradient="linear-gradient(135deg, #0D0D1A 0%, #0a0d1a 100%)">
+  <div class="slide-label">Market Validation</div>
+  <div class="slide-title">類似サービスの<span class="highlight">実績</span>が市場を証明</div>
+  <div class="case-grid">
+    <div class="case-card">
+      <div class="case-co">ソフトバンク（国内）</div>
+      <div class="case-result">70%</div>
+      <div class="case-desc">AIチャットボット導入で<br>新人の質問の70%を自動回答<br>年間数百時間の工数削減</div>
+    </div>
+    <div class="case-card">
+      <div class="case-co">カインズ（国内）</div>
+      <div class="case-result">1,500h</div>
+      <div class="case-desc">年間1,500時間の<br>問い合わせ対応工数を削減<br>全国店舗の標準化を実現</div>
+    </div>
+    <div class="case-card">
+      <div class="case-co">WorkRamp × Hopin（海外）</div>
+      <div class="case-result">-50%</div>
+      <div class="case-desc">AIオンボーディング導入で<br>オンボーディング時間<br>を最大50%短縮</div>
+    </div>
+  </div>
+  <div style="margin-top:1em;">
+    <table class="styled-table">
+      <thead>
+        <tr><th>企業</th><th>改善内容</th><th>成果</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SmartHR（自社）</td>
+          <td>入社手続きデジタル化</td>
+          <td><span class="tag-strong">工数 -80%</span></td>
+        </tr>
+        <tr>
+          <td>Rippling × Superhuman</td>
+          <td>IT初期設定の自動化</td>
+          <td><span class="tag-strong">数日 → 数時間</span></td>
+        </tr>
+        <tr>
+          <td>P&G（心理的安全性）</td>
+          <td>イノベーション文化醸成</td>
+          <td><span class="tag-strong">問題解決能力 2倍</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-footer">9 / 12</div>
+</section>
+
+<!-- ⑩ WHY NOW -->
+<section data-background-gradient="linear-gradient(135deg, #0D0D1A 0%, #1a0d0a 100%)">
+  <div class="slide-label">Why Now</div>
+  <div class="slide-title">今が<span class="highlight">参入適地</span>である4つの理由</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <div class="why-title">人材危機の深刻化</div>
+      <div class="why-body">少子化×早期離職で「新人定着」が経営最重要課題に。採用単価が上がり続け、企業の投資余地は最大。</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <div class="why-title">リモートワークによるOJT崩壊</div>
+      <div class="why-body">新人と先輩の接点が激減。孤立する新人が構造問題になった今、AIが代替できる唯一のタイミング。</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <div class="why-title">生成AIの成熟</div>
+      <div class="why-body">2年前は不可能だった「共感的な会話AI」が今は実装できる。競合が気づく前の先行参入チャンス。</div>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <div class="why-title">Z世代の価値観変化</div>
+      <div class="why-body">「心理的安全性」「共感」「個別対応」を最重視するZ世代。動画・マニュアル型では対応不可能。</div>
+    </div>
+  </div>
+  <div class="slide-footer">10 / 12</div>
+</section>
+
+<!-- ⑪ FINANCIALS -->
+<section data-background-gradient="linear-gradient(135deg, #0D0D1A 0%, #080d1a 100%)">
+  <div class="slide-label">Financials</div>
+  <div class="slide-title">月23.5万の固定費で、<span class="highlight">2社で黒字</span></div>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; margin-top:0.6em;">
+    <div>
+      <div class="chart-wrap" style="height:280px;">
+        <canvas id="mrrChart"></canvas>
+      </div>
+    </div>
+    <div>
+      <div class="mrr-grid">
+        <div class="mrr-card">
+          <div class="mrr-label">5社達成時</div>
+          <div class="mrr-val">¥750万</div>
+          <div class="mrr-sub">MRR / 年商¥9,000万</div>
+        </div>
+        <div class="mrr-card" style="border-bottom-color:var(--accent2);">
+          <div class="mrr-label">10社達成時</div>
+          <div class="mrr-val">¥1,500万</div>
+          <div class="mrr-sub">MRR / 年商¥1.8億</div>
+        </div>
+        <div class="mrr-card" style="border-bottom-color:#fbbf24;">
+          <div class="mrr-label">20社達成時</div>
+          <div class="mrr-val">¥3,000万</div>
+          <div class="mrr-sub">MRR / 年商¥3.6億</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <table class="styled-table" style="font-size:0.5em;">
+          <thead><tr><th>固定費</th><th>月額</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code（AI開発）</td><td>¥3,000</td></tr>
+            <tr><td>サーバー</td><td>¥5,000</td></tr>
+            <tr><td>営業費</td><td>¥25,000</td></tr>
+            <tr><td>人件費（仮）</td><td>¥200,000</td></tr>
+            <tr><td style="color:#a78bfa; font-weight:800;">合計</td><td style="color:#a78bfa; font-weight:800;">¥233,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">11 / 12</div>
+</section>
+
+<!-- ⑫ ASK / NEXT -->
+<section data-background-gradient="linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 100%)">
+  <div class="slide-label">Next Steps</div>
+  <div class="slide-title">今すぐやること：<span class="highlight">検証だけ</span></div>
+  <div class="action-list">
+    <div class="action-item">
+      <div class="action-dot red"></div>
+      <div class="action-text">
+        <strong>IT企業の人事担当に5件アポ取る（2週間以内）</strong><br>
+        「月5万でこのAI会話ツールを使うか」を直接確認。これだけが今の最優先。
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-dot red"></div>
+      <div class="action-text">
+        <strong>ROI計算シートを武器に顧問・投資家へ提示（今月中）</strong><br>
+        「1人の離職を防げば即日回収」を数字で示す。感情ではなく計算で動かす。
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-dot" style="background:#fbbf24;"></div>
+      <div class="action-text">
+        <strong>MVP機能の絞り込み（今週）</strong><br>
+        最初の5社が実際に払う「最小の機能セット」を決定する。作りすぎない。
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-dot" style="background:#4b5563;"></div>
+      <div class="action-text">
+        <strong>料金プランLP設計（来月）</strong><br>
+        検証が取れてから。それより先にLPを作るのは順序が逆。
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:0.8em; font-size:0.52em; color:#6b7280; text-align:center;">
+    PRESENS Inc. — u.22kinghappy@gmail.com
+  </div>
+  <div class="slide-footer">12 / 12</div>
+</section>
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script>
+Reveal.initialize({
+  hash: true,
+  controls: true,
+  progress: true,
+  center: false,
+  transition: 'slide',
+  transitionSpeed: 'fast',
+  width: 1100,
+  height: 680,
+  margin: 0.06,
+});
+
+Reveal.on('ready', () => { initCharts(); });
+Reveal.on('slidechanged', () => { initCharts(); });
+
+let chartsInited = false;
+function initCharts() {
+  if (chartsInited) return;
+  chartsInited = true;
+
+  const font = "'Helvetica Neue', sans-serif";
+  Chart.defaults.color = '#9ca3af';
+  Chart.defaults.font.family = font;
+
+  // Market growth bar chart
+  const mCtx = document.getElementById('marketChart');
+  if (mCtx) {
+    new Chart(mCtx, {
+      type: 'bar',
+      data: {
+        labels: ['2022', '2024', '2026', '2028'],
+        datasets: [
+          {
+            label: 'HR Tech全体（億円）',
+            data: [2530, 3150, 3950, 4900],
+            backgroundColor: 'rgba(108,99,255,0.7)',
+            borderRadius: 6,
+          },
+          {
+            label: 'eラーニング（億円）',
+            data: [1340, 1450, 1650, 1870],
+            backgroundColor: 'rgba(255,101,132,0.5)',
+            borderRadius: 6,
+          }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } } },
+        scales: {
+          y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { font: { size: 10 } } },
+          x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+        }
+      }
+    });
+  }
+
+  // Positioning bubble chart
+  const pCtx = document.getElementById('positionChart');
+  if (pCtx) {
+    new Chart(pCtx, {
+      type: 'bubble',
+      data: {
+        datasets: [
+          { label: 'SmartHR', data: [{x:8,y:3,r:14}], backgroundColor: 'rgba(107,114,128,0.6)' },
+          { label: 'Schoo', data: [{x:7,y:4,r:12}], backgroundColor: 'rgba(107,114,128,0.6)' },
+          { label: 'OJTool', data: [{x:3,y:6,r:10}], backgroundColor: 'rgba(107,114,128,0.6)' },
+          { label: 'manebi', data: [{x:5,y:3,r:10}], backgroundColor: 'rgba(107,114,128,0.6)' },
+          { label: '★ Comula', data: [{x:2,y:9,r:18}], backgroundColor: 'rgba(108,99,255,0.85)' },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { size: 9 } } },
+          tooltip: {
+            callbacks: {
+              label: ctx => {
+                const d = ctx.raw;
+                return `${ctx.dataset.label}  機能広さ:${d.x}  感情価値:${d.y}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            title: { display: true, text: '← 機能：狭い　　機能：広い →', color: '#6b7280', font:{size:9} },
+            min: 0, max: 10,
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { display: false }
+          },
+          y: {
+            title: { display: true, text: '感情・体験価値', color: '#6b7280', font:{size:9} },
+            min: 0, max: 10,
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+  // ROI comparison bar
+  const rCtx = document.getElementById('roiChart');
+  if (rCtx) {
+    new Chart(rCtx, {
+      type: 'bar',
+      data: {
+        labels: ['導入前\n年間損失', 'Starter\n年額', 'Growth\n年額', '純利益\n(Starter)'],
+        datasets: [{
+          data: [1344, 60, 238, 120],
+          backgroundColor: [
+            'rgba(239,68,68,0.6)',
+            'rgba(108,99,255,0.7)',
+            'rgba(108,99,255,0.4)',
+            'rgba(134,239,172,0.8)',
+          ],
+          borderRadius: 6,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { font: { size: 9 }, callback: v => '¥'+v+'万' }
+          },
+          x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+        }
+      }
+    });
+  }
+
+  // MRR projection line
+  const mrCtx = document.getElementById('mrrChart');
+  if (mrCtx) {
+    new Chart(mrCtx, {
+      type: 'line',
+      data: {
+        labels: ['1社', '3社', '5社', '10社', '15社', '20社'],
+        datasets: [{
+          label: 'MRR（万円）',
+          data: [15, 45, 75, 150, 225, 300],
+          borderColor: '#6C63FF',
+          backgroundColor: 'rgba(108,99,255,0.15)',
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#6C63FF',
+          pointRadius: 5,
+        },{
+          label: '固定費（万円）',
+          data: [23.5,23.5,23.5,23.5,23.5,23.5],
+          borderColor: 'rgba(239,68,68,0.6)',
+          borderDash: [6,3],
+          fill: false,
+          pointRadius: 0,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { font: { size: 9 } } } },
+        scales: {
+          y: {
+            grid: { color: 'rgba(255,255,255,0.06)' },
+            ticks: { font: { size: 9 }, callback: v => '¥'+v+'万' }
+          },
+          x: { grid: { display: false }, ticks: { font: { size: 9 } } }
+        }
+      }
+    });
+  }
+}
+</script>
+</body>
+</html>
